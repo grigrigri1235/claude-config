@@ -1,0 +1,5 @@
+{
+  "name": "viewed-agent-sensor",
+  "version": "0.1.0",
+  "description": "Tells ~/.claude/statusline.py which agent transcript is on screen, so the status line follows the viewed subagent/teammate."
+}

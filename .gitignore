@@ -1,0 +1,15 @@
+/*
+!/.gitignore
+!/CLAUDE.md
+!/settings.json
+!/statusline.py
+!/skills/
+!/mods/
+!/plugins/
+/plugins/*
+!/plugins/known_marketplaces.json
+!/sync.sh
+!/README.md
+/skills/synced/
+/skills/manifest.json
+/skills/.trash/
