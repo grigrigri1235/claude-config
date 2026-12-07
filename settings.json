@@ -22,26 +22,10 @@
     "anthropic-skills:morning": "off",
     "anthropic-skills:deep-research": "user-invocable-only"
   },
-  "statusLine": {
-    "type": "command",
-    "command": "python3 $HOME/.claude/statusline.py",
-    "refreshInterval": 2
-  },
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "medium"
-    },
-    "claude-sonnet-5-5": {
-      "effortLevel": "medium"
-    },
-    "claude-fable-5-2": {
-      "effortLevel": "low"
-    }
-  },
   "hooks": {
     "SessionStart": [
       {
-        "matcher": "startup",
+        "matcher": "startup|clear",
         "hooks": [
           {
             "type": "command",
@@ -51,6 +35,22 @@
         ]
       }
     ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "python3 $HOME/.claude/statusline.py",
+    "refreshInterval": 2
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "low"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "medium"
+    },
+    "claude-fable-5-2": {
+      "effortLevel": "low"
+    }
   },
   "advisorModel": "fable",
   "autoMemoryEnabled": false,
