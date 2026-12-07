@@ -13,4 +13,6 @@ Do not duplicate content already captured in other artifacts (specs, plans, ADRs
 
 Redact any sensitive information, such as API keys, passwords, or personally identifiable information.
 
+The next session's context window is sacred, like yours. make sure to give it just enough context so it can delegate and transfer knowledge and sources to agents and user well, but dont bloat it.
+
 If the user passed arguments, treat them as a description of what the next session will focus on and tailor the doc accordingly.
