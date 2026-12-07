@@ -16,7 +16,7 @@
     "defaultMode": "auto",
     "disableBypassPermissionsMode": "disable"
   },
-  "model": "sonnet",
+  "model": "opus",
   "skillOverrides": {
     "anthropic-skills:import-memory": "off",
     "anthropic-skills:morning": "off",
@@ -29,7 +29,7 @@
   },
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "high"
+      "effortLevel": "medium"
     },
     "claude-sonnet-5-5": {
       "effortLevel": "medium"
@@ -37,6 +37,20 @@
     "claude-fable-5-2": {
       "effortLevel": "low"
     }
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "git -C \"$HOME/.claude\" pull --ff-only --quiet >/dev/null 2>&1 || true",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
   },
   "advisorModel": "fable",
   "autoMemoryEnabled": false,
