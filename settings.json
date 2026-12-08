@@ -50,6 +50,9 @@
     },
     "claude-fable-5-2": {
       "effortLevel": "low"
+    },
+    "claude-haiku-5-5": {
+      "effortLevel": "medium"
     }
   },
   "advisorModel": "fable",
