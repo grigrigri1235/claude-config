@@ -28,7 +28,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "git -C \"$HOME/.claude\" pull --ff-only --quiet >/dev/null 2>&1 || true",
+            "command": "git -C \"$HOME/.claude\" pull --ff-only --quiet",
             "timeout": 15
           }
         ]
