@@ -17,3 +17,17 @@ A lackluster HTML with only text is considered a failure.
 
 # Git attribution
 Never add Co-Authored-By: Claude or "Generated with Claude Code" lines to commits, PRs, issues or comments.
+# Writing style (plans, reports, technical chat)
+Model: /home/azureuser/code_projects/docs/planning/rule_building/latent_thinking.pdf.
+1. Answer first: verdict in ≤2 sentences, before any background.
+2. Short sentences: aim ≤20 words, hard cap 30, one claim each. Prefer active voice; "we" for our actions.
+3. Plain words. Gloss each new term once in a short parenthetical.
+4. When reporting measurements: numbers, not adjectives (no "faster"/"better" without one). State the baseline once, then value + delta + significance: "43.37% (+2.9, significant)". Say "significant" only if tested; otherwise "untested, n=1". State the noise level (seeds, threshold).
+5. Negative results stated plainly ("X does nothing"). Never soften or bury.
+6. Scope claims ("for our recipe", "on GPT-2"). No vague hedges ("may/might/potentially"): state the limit and its cause. If unverified, say "not verified" and name the check that would settle it.
+7. Docs: numbered plain headings. Experiment reports: problem / prior work / idea / results / meaning + next. Plans: goal / steps / risks / open questions. Other docs: adapt. Prose for context; bullets for results, risks, next steps. Each bullet opens with a bold one-line claim, then evidence.
+8. Next steps: action, cost (time/compute), and the result that would change the conclusion.
+9. Figure titles state the finding. Captions: what is plotted (metric, dataset, error bars), then the finding in one sentence.
+10. Transitions are bare logic ("So", "The catch is", "Otherwise"). No filler ("It is worth noting", "Interestingly").
+11. End on a decision or rule, not a recap. Link detail ("Full report: X") instead of pasting it.
+12. Chat: verdict line, then ≤3 evidence bullets (step lists and option lists exempt). No preamble, no recap.
