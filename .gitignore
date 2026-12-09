@@ -10,3 +10,5 @@
 /skills/synced/
 /skills/manifest.json
 /skills/.trash/
+!/.gitattributes
+!/model-filter.sh
