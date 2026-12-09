@@ -16,7 +16,6 @@
     "defaultMode": "auto",
     "disableBypassPermissionsMode": "disable"
   },
-  "model": "opus",
   "skillOverrides": {
     "anthropic-skills:import-memory": "off",
     "anthropic-skills:morning": "off",
@@ -51,20 +50,6 @@
     "type": "command",
     "command": "python3 $HOME/.claude/statusline.py",
     "refreshInterval": 2
-  },
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "medium"
-    },
-    "claude-sonnet-5-5": {
-      "effortLevel": "low"
-    },
-    "claude-fable-5-2": {
-      "effortLevel": "low"
-    },
-    "claude-haiku-5-5": {
-      "effortLevel": "medium"
-    }
   },
   "advisorModel": "fable",
   "autoMemoryEnabled": false,
