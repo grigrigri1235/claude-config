@@ -16,7 +16,7 @@
     "defaultMode": "auto",
     "disableBypassPermissionsMode": "disable"
   },
-  "model": "haiku",
+  "model": "sonnet",
   "skillOverrides": {
     "anthropic-skills:import-memory": "off",
     "anthropic-skills:morning": "off",
@@ -43,7 +43,7 @@
   },
   "modelSettings": {
     "claude-opus-5-5": {
-      "effortLevel": "low"
+      "effortLevel": "medium"
     },
     "claude-sonnet-5-5": {
       "effortLevel": "low"
