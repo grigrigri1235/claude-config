@@ -28,7 +28,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "git -C \"$HOME/.claude\" pull --ff-only --quiet",
+            "command": "cd \"$HOME/.claude\" || exit 1; [ -f settings.json ] && cp -p settings.json .settings.json.bak; git pull --ff-only --quiet; r=$?; [ -f settings.json ] || cp -p .settings.json.bak settings.json; exit $r",
             "timeout": 15
           }
         ]
