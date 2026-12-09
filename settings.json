@@ -16,7 +16,7 @@
     "defaultMode": "auto",
     "disableBypassPermissionsMode": "disable"
   },
-  "model": "sonnet",
+  "model": "opus",
   "skillOverrides": {
     "anthropic-skills:import-memory": "off",
     "anthropic-skills:morning": "off",
@@ -31,6 +31,17 @@
             "type": "command",
             "command": "git -C \"$HOME/.claude\" pull --ff-only --quiet >/dev/null 2>&1 || true",
             "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$HOME/.claude/sync.sh\" >/dev/null 2>&1",
+            "timeout": 30
           }
         ]
       }
