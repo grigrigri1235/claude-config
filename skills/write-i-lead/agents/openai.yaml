@@ -1,0 +1,5 @@
+interface:
+  display_name: "Write: I Lead"
+  short_description: "User picks each beat"
+policy:
+  allow_implicit_invocation: true

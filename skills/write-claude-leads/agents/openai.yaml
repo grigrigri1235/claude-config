@@ -1,0 +1,5 @@
+interface:
+  display_name: "Write: Claude Leads"
+  short_description: "Claude edits and leads"
+policy:
+  allow_implicit_invocation: true

@@ -5,10 +5,7 @@ If you need more, probably sign that you need another sub agent
 3. Your context window is sacred. Your job is too only know enough to know to delegate sub tasks and know general context when a sub agent asks something, so you could answer him or ask me the right question.
 4. do not edit code not EXCUTE stuff without manually approving the plan
 5. use extremely short messaging style when talking to me in chat. 
-6. create a.tex for a plan only if i ask for it
-7. when creating a plan do both a .md and also a compiled .tex.
-actually making the plan after brainstorm should not take you long. dont dwell on the making of tex and pdf
-8. A lackluster tex with only text is considered a failure.
+6. Output rule: anything written for me to read (plans, reports, papers) is a .tex compiled to PDF. Use real visuals: tables, boxes, figures, diagrams. A text-only .tex is a failure. Anything an agent acts on (specs, notes piles) is .md. Plans get both. Compile when it is time for me to read, or when I ask. Making the plan after a brainstorm should be quick.
 
 **After writing the plan, Present the plan to the user and wait for explicit confirmation**
 
