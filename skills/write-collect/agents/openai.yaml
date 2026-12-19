@@ -1,5 +1,0 @@
-interface:
-  display_name: "Write: Collect"
-  short_description: "Collect raw fragments"
-policy:
-  allow_implicit_invocation: true
