@@ -41,7 +41,7 @@ Write down the plan in one line, in the prototype's location or a top-of-file co
 
 > "Three variants of the settings page, switchable via `?variant=`, on the existing `/settings` route."
 
-This works whether the user is here to push back or not.
+This line goes in the plan the user approves (see the [SKILL](SKILL.md)).
 
 ### 2. Generate radically different variants
 

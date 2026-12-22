@@ -1,6 +1,6 @@
 ---
 name: software-factory
-description: "Shared language for designing a software factory: the tasks it runs and the services it plugs into."
+description: "Shared language for designing a software factory, a system of agents that turns tickets, PRs and schedules into merged code: the tasks it runs and the services it plugs into. Use when the user wants to design one, choose its services (ticket tracker, git host, orchestrator, runner, observability platform), or decide which tasks to automate."
 ---
 
 A **software factory** is a system of agents that turns tickets, PRs and schedules into merged code, deployed on remote infrastructure the user chooses. This skill is the language for designing one. Use these terms, and only these, when discussing or whiteboarding a factory; when the user reaches for a word under _Avoid_, name the canonical term.

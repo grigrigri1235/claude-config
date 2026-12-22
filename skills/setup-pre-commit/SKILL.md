@@ -18,6 +18,8 @@ description: Set up Husky pre-commit hooks with lint-staged (Prettier), type che
 
 Check for `package-lock.json` (npm), `pnpm-lock.yaml` (pnpm), `yarn.lock` (yarn), `bun.lockb` (bun). Use whichever is present. Default to npm if unclear.
 
+Then show the user the plan: the packages to install, the files you'll add or change, and the commit at the end. Wait for their yes. It covers all the steps below.
+
 ### 2. Install dependencies
 
 Install as devDependencies:
@@ -80,7 +82,7 @@ Only create if no Prettier config exists. Use these defaults:
 
 ### 8. Commit
 
-Stage all changed/created files and commit with message: `Add pre-commit hooks (husky + lint-staged + prettier)`
+Stage only the files this setup created or changed, and commit with message: `Add pre-commit hooks (husky + lint-staged + prettier)`
 
 This will run through the new pre-commit hooks: a good smoke test that everything works.
 

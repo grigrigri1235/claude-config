@@ -21,7 +21,7 @@ When blocked, Claude sees a message telling it that it does not have authority t
 
 ### 1. Ask scope
 
-Ask the user: install for **this project only** (`.claude/settings.json`) or **all projects** (`~/.claude/settings.json`)?
+Ask the user: install for **this project only** (`.claude/settings.json`) or **all projects** (`~/.claude/settings.json`)? Name the two files you'll add or change: the hook script and the settings file. Their answer is the approval for the steps below.
 
 ### 2. Copy the hook script
 
@@ -32,7 +32,7 @@ Copy it to the target location based on scope:
 - **Project**: `.claude/hooks/block-dangerous-git.sh`
 - **Global**: `~/.claude/hooks/block-dangerous-git.sh`
 
-Make it executable with `chmod +x`.
+Make it executable with `chmod +x`. It needs `python3` to read the hook input. If it can't read the input, it blocks the command and says why.
 
 ### 3. Add hook to settings
 
@@ -92,4 +92,6 @@ Run a quick test:
 echo '{"tool_input":{"command":"git push origin main"}}' | <path-to-script>
 ```
 
-Should exit with code 2 and print a BLOCKED message to stderr.
+Should exit with code 2 and print a BLOCKED message to stderr that names the `git push` pattern.
+
+Then run the same test with `git status` as the command. Should exit with code 0. If it exits 2, the script itself is failing and would block every command.

@@ -1,6 +1,6 @@
 ---
 name: loop-me
-description: Grill me about specs for the workflows I want to build, within this workspace.
+description: Grills the user about specs for the workflows they want to build, within this workspace. Use only when the user asks for loop-me or wants to design a workflow.
 argument-hint: "A workflow to design, or nothing to go find one"
 ---
 

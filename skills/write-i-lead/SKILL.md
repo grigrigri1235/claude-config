@@ -5,7 +5,7 @@ description: "Write a document from a pile of material where the user leads: Cla
 
 <what-to-do>
 
-The user has passed (or will pass) raw material: a file, several files or a folder (notes, logs, results, old drafts). Read all of it. It is read-only to this skill. This is **exploit**: the exploring is done, the pile is fixed. Commit to a path through it and mine the pile to fill each beat.
+The user has passed (or will pass) raw material: a file, several files or a folder (notes, logs, results, old drafts). Read all of it. It is read-only to this skill. This is **exploit**: the exploring is done, the pile is fixed. Commit to a path through it and mine the pile to fill each beat. If sources in the pile disagree on a number, a date or a claim, list the mismatches for the user before going on.
 
 If the user did not say where to save the article, ask once and remember the path.
 
@@ -61,6 +61,10 @@ Pull material from the raw pile to populate each beat. You can paraphrase, split
 ## Ending the journey
 
 The article ends when the journey is complete, not when the pile is empty. Most piles will have leftover fragments that don't make it in. That is fine; that is the point of having more raw material than you need.
+
+## Final pass
+
+When the article ends, compile it if it is .tex and look at the pages. Have a fresh subagent critique the whole text like a picky expert reader. Show the user its points as a short list; the user picks which ones to fix. Two rounds at most. Then say what is still weak, what you could not check, and which `[TODO: source?]` marks are left.
 
 ## Writing rhythm
 

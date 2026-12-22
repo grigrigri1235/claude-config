@@ -22,7 +22,7 @@ For reports and papers, every number and claim comes from the pile. A gap become
 
 ## The loop
 
-1. **Read the pile.** Read the input file in full. Form a sense of what's in it.
+1. **Read the pile.** Read the input file in full. Form a sense of what's in it. If sources in the pile disagree on a number, a date or a claim, list the mismatches for the user before going on.
 2. **Establish the prerequisites.** Settle with the user what the reader knows walking in: the concepts that are **grounded** from the start. Everything else must be grounded by a block before a later block can lean on it. See [Grounding](#grounding).
 3. **Draft 2–3 candidate openings.** Each opening should imply a different thesis or angle for the article. Show all of them. Force the user to pick or compose a hybrid. The chosen opening defines what the rest of the article must do.
 4. **Grow paragraph by paragraph.** After the opening lands, ask "given this opening, what does the reader need to hear next?" Pull material from the pile to answer. The next block may only lean on grounded concepts, and grounds new ones as it lands. Argue about the form the next block takes: a paragraph, a list, a table, a callout, a quote, a code block. Each format choice should be deliberate and defensible.
@@ -73,6 +73,10 @@ When choosing how to render a block, weigh these tradeoffs out loud with the use
 ## Writing rhythm
 
 Append to the article file as each block is agreed. Re-read the file from disk before every write: the user may have edited between turns. Never overwrite blindly. If the user wants a paragraph rewritten, edit that specific paragraph in place; leave the rest alone.
+
+## Final pass
+
+When the user says the article is done, compile it if it is .tex and look at the pages. Have a fresh subagent critique the whole text like a picky expert reader. Check each point, fix the ones that hold up, and tell the user what you changed. Two rounds at most. Then say what is still weak, what you could not check, and which `[TODO: source?]` marks are left.
 
 ## Out of scope
 

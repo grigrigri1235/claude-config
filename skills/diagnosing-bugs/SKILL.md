@@ -1,11 +1,15 @@
 ---
 name: diagnosing-bugs
-description: Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
+description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", when a bug is intermittent or its cause is unclear, when something got slow, or when a first fix failed.
 ---
 
 # Diagnosing Bugs
 
-A discipline for hard bugs. Skip phases only when explicitly justified.
+A discipline for hard bugs. Use the phases when the bug is intermittent, its cause is still unclear after one quick look, or a first fix failed. Skip phases only when explicitly justified.
+
+**Short path for simple bugs.** If the error or one quick look already shows the cause, show the user the cause and the fix. After their yes, write a failing test, apply the fix, and run that test once. Done.
+
+**Ask before you edit.** For a hard bug, first show a short plan: the loop you'll build, and any files or debug logs it adds. One yes covers Phases 1 to 4. The fix gets its own yes in Phase 5, unless the user already told you to go ahead and fix it.
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
 
@@ -19,7 +23,7 @@ If the redacted output is not enough to diagnose the bug, say so and ask the use
 
 **This is the skill.** Everything else is mechanical. If you have a **tight** pass/fail signal for the bug (one that goes red on _this_ bug), you will find the cause; bisection, hypothesis-testing, and instrumentation all just consume it. If you don't have one, no amount of staring at code will save you.
 
-Spend disproportionate effort here. **Be aggressive. Be creative. Refuse to give up.**
+Most of the work belongs here. Try several of the ways below before you decide a loop can't be built.
 
 ### Ways to construct one, in roughly this order
 
@@ -95,7 +99,7 @@ Each hypothesis must be **falsifiable**: state the prediction it makes.
 
 If you cannot state the prediction, the hypothesis is a vibe: discard or sharpen it.
 
-**Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly ("we just deployed a change to #3"), or know hypotheses they've already ruled out. Cheap checkpoint, big time saver. Don't block on it; proceed with your ranking if the user is AFK.
+**Show the ranked list to the user before testing.** They often have domain knowledge that re-ranks instantly ("we just deployed a change to #3"), or know hypotheses they've already ruled out. Cheap checkpoint, big time saver. Don't block on it: the first yes already covers testing, so proceed with your ranking if the user is AFK.
 
 ## Phase 4: Instrument
 
@@ -112,6 +116,8 @@ Tool preference:
 **Perf branch.** For performance regressions, logs are usually wrong. Instead: establish a baseline measurement (timing harness, `performance.now()`, profiler, query plan), then bisect. Measure first, fix second.
 
 ## Phase 5: Fix + regression test
+
+Show the user the cause, the planned fix and the regression test in a few lines. Wait for their yes before you change product code.
 
 Write the regression test **before the fix**, but only if there is a **correct seam** for it.
 

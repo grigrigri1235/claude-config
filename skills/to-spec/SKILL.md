@@ -1,11 +1,11 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+description: "Turns the current conversation into a spec and publishes it to the project issue tracker: no interview, just synthesis of what was already discussed. Use only when the user asks for a spec."
 ---
 
 This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+Use the project's issue tracker if you have been told which one it is. Otherwise use local files in `.scratch/`, as [`LOCAL-TRACKER.md`](../to-tickets/LOCAL-TRACKER.md) describes, and tell the user so.
 
 ## Process
 
@@ -29,7 +29,7 @@ The solution to the problem, from the user's perspective.
 
 ## User Stories
 
-A LONG, numbered list of user stories. Each user story should be in the format of:
+A numbered list of user stories that covers every behaviour the feature needs, including errors and edge cases. One story per behaviour, in the format of:
 
 1. As an <actor>, I want a <feature>, so that <benefit>
 
@@ -37,7 +37,7 @@ A LONG, numbered list of user stories. Each user story should be in the format o
 1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
 </user-story-example>
 
-This list of user stories should be extremely extensive and cover all aspects of the feature.
+Stop when every behaviour is covered.
 
 ## Implementation Decisions
 
@@ -60,6 +60,7 @@ Exception: if a prototype produced a snippet that encodes a decision more precis
 A list of testing decisions that were made. Include:
 
 - A description of what makes a good test (only test external behavior, not implementation details)
+- The seams the tests will use, as agreed with the user
 - Which modules will be tested
 - Prior art for the tests (i.e. similar types of tests in the codebase)
 

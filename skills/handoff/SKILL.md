@@ -1,10 +1,12 @@
 ---
 name: handoff
-description: Compact the current conversation into a handoff document for another agent to pick up.
+description: Compacts the current conversation into a handoff document for another agent to pick up. Use only when the user asks for a handoff.
 argument-hint: "What will the next session be used for?"
 ---
 
-Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace.
+Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save to the temporary directory of the user's OS (`$TMPDIR`, else `/tmp`; `%TEMP%` on Windows) - not the current workspace. Save it as .md and give the user the full path.
+
+Cover the goal, what is done and how it was checked, what is not done, and the next step with how to tell it worked. List what the user has approved, in their words, and what still needs a yes.
 
 Include a "suggested skills" section in the document, naming which skills the next agent should call the Skill tool for.
 
