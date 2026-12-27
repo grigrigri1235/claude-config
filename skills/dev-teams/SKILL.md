@@ -1,16 +1,19 @@
 ---
 name: dev-teams
-description: Builds and checks work with separate dev and test teams of subagents, led by a main session that keeps its own context very small. Use only when the user asks for dev teams, because it starts many agents.
+description: subagent workflow
 ---
+# This holds for every job, also a question or a report.
+1. Start the watchdog in the same message as the first subagent.
+2. Subagents do all reading, building, testing, checking and posting. The main session does none of it.
+3. Ask the user before skipping a rule.
 
 # Dev teams
 
-The main session leads. One team builds, another team checks, and watchers keep both healthy.
-"Test" here means any check that can be run again. In a data project that can be a known input with a known answer.
+"Test" here means any check that can be run again, such as a known input with a known answer.
 
 ## Settings
 
-Change the defaults here. Values for one project go in its notes, and those win over this table.
+These are defaults. A project's notes win over this table.
 
 | Setting | Default |
 |---|---|
@@ -21,15 +24,13 @@ Change the defaults here. Values for one project go in its notes, and those win 
 | Specs, reviews, judging, teammate messages | Opus 5.6 |
 | Writing code and tests | Sonnet |
 | Running the test team's tests | Haiku |
-| Watchdogד| Haiku 5.5, effort medium |
+| Watchdog| Haiku 5.5, effort medium |
 | Shared requirements | set at the start |
 | Notes | set at the start |
 
 ## Main session
 
-- Run as chief of staff: follow '/chief-of-staff' skill
-- Your context is holy. Subagents do all reading, building, testing, checking and posting.
-- Take in only very brief updates. Leave plans, code and reports to subagents.
+- Follow the `/chief-of-staff` skill.
 - Details go in files. An agent reports the result, what blocks or is still open, and the file path.
 
 ## Teams
@@ -41,41 +42,35 @@ Change the defaults here. Values for one project go in its notes, and those win 
 
 **The two teams are fully independent.** No agent works in both, for any feature.
 
-- Both start from the same requirements, approved by the user.
-- The requirements name every public interface the tests need: commands, functions, files, inputs, outputs. This is written before either team starts.
-- The test team's Opus writes its own test spec from the requirements. It doesn't read the dev spec, dev code or dev reports.
+- Both start from the same requirements, approved by the user. Before either team starts, the requirements name every public interface the tests need: commands, functions, files, inputs, outputs.
+- The test team writes its own spec from the requirements. It doesn't read the dev spec, code or reports.
 - Each team has its own worktree and branch.
-- The teams don't message each other. Everything between them goes through the main session.
-- Every code change follows `../tdd/SKILL.md` and is good clean code. Put that file's full path in each brief.
-- Developers write their own tests too. Those don't replace the test team's tests.
+- Everything between the teams goes through the main session.
+- Every code change follows `../tdd/SKILL.md`. Put that file's full path in each brief.
+- The developers' own tests don't replace the test team's tests.
 
 ### When a test fails
 
-- The dev team gets only the failing behaviour: what was done, what was expected, what happened.
+- The dev team gets only what was done, what was expected and what happened.
 - The dev team doesn't edit the test team's files. The test team doesn't edit code.
-- If the dev team says the test itself is wrong, a fresh Opus from neither team judges the claim. Neither team changes the test before that verdict.
+- If the dev team says the test is wrong, a fresh Opus from neither team judges that before anyone changes the test.
 
 ## Git
 
 - One job, one branch, one worktree. Never work straight on the main branch or on another team's branch.
-- Make small commits: one change each, with its tests, after the tests near the change pass.
+- Make small commits. Stage files by name.
 - Unfinished work saved at a forced stop starts with `wip:`.
-- The message says what changed and why, in plain words.
-- Stage files by name, never `git add -A`. Keep out keys, databases, caches and logs.
 - If there is a remote, fetch before starting and before joining.
-- Join with a merge commit. Run the near tests after it.
-- No force push and no rewriting of pushed commits. No `reset --hard` or `clean` over someone's changes.
-- The user's uncommitted files stay untouched.
-- An agent deletes only a folder it made itself. It looks inside with `ls` first and writes out the full path, never a variable or a guess. An agent once deleted another job's folder that way.
+- Join with a merge commit, then run the near tests.
 - A join into the main branch needs a fresh review that says "ready", and the full test run.
+- An agent deletes only a folder it made itself. It runs `ls` on it first and writes out the full path, never a variable or a guess.
 
-## Pace
+## Review
 
-- Each job gets one short review by one fresh Opus. It looks for serious faults only. There is no second or third review part.
-- Test runs, reviews and joins start as soon as they can, side by side.
+Each job gets one short review by one fresh Opus, for serious faults only.
 
 ## Watchers
 
-They stay on the whole time. The time limit doesn't apply to them.
+They stay on the whole time, with no time limit.
 
-- **Watchdog.** It looks for any subagent over the time or context limit. That agent is shut off cleanly: it saves its work, writes what is done and what is left, then stops. A fresh agent goes on from there.
+- **Watchdog.** It looks for any subagent over the time or context limit. It has that agent save its work, write what is done and what is left, then stop. A fresh agent goes on from there.
