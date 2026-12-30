@@ -28,8 +28,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "git -C \"$HOME/.claude\" pull --ff-only --quiet",
-            "timeout": 15
+            "command": "bash \"$HOME/.claude/sync.sh\" >/dev/null 2>&1",
+            "timeout": 30
           }
         ]
       }
@@ -56,14 +56,5 @@
   "skipWorkflowUsageWarning": true,
   "theme": "dark",
   "autoCompactEnabled": false,
-  "idleCompaction": false,
-  "model": "opus",
-  "modelSettings": {
-    "claude-opus-5-5": {
-      "effortLevel": "high"
-    },
-    "claude-sonnet-5-5": {
-      "effortLevel": "medium"
-    }
-  }
+  "idleCompaction": false
 }
