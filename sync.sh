@@ -4,6 +4,7 @@
 # Settings are merged key by key in settings-sync.py. The model choice stays on each machine.
 main() {
 cd "$HOME/.claude" || exit 0
+settings= ok=
 log() { echo "$(date +%F_%T) sync: $*" >> sync.log; }
 exec 9> .sync.lock
 if command -v flock >/dev/null; then flock -w 20 9 || exit 0; fi
