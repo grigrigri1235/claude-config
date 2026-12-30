@@ -2,31 +2,9 @@
 name: dev-teams
 description: subagent workflow
 ---
-# This holds for every job, also a question or a report.
 1. Start the watchdog in the same message as the first subagent.
 2. Subagents do all reading, building, testing, checking and posting. The main session does none of it.
-3. Ask the user before skipping a rule.
-
-# Dev teams
-
-"Test" here means any check that can be run again, such as a known input with a known answer.
-
-## Settings
-
-These are defaults. A project's notes win over this table.
-
-| Setting | Default |
-|---|---|
-| Working agents at a time (watchers not counted) | about 10 |
-| Time limit for one agent | 10 minutes |
-| Context limit for one agent | 150k tokens |
-| Report to the main session | at most 40 words |
-| Specs, reviews, judging, teammate messages | Opus 5.6 |
-| Writing code and tests | Sonnet |
-| Running the test team's tests | Haiku |
-| Watchdog| Haiku 5.5, effort medium |
-| Shared requirements | set at the start |
-| Notes | set at the start |
+3. main session context is really holy. at every point of the conversation it should hold just enough context to understand the conversation and to know how to delegate tasks 
 
 ## Main session
 
@@ -74,3 +52,16 @@ Each job gets one short review by one fresh Opus, for serious faults only.
 They stay on the whole time, with no time limit.
 
 - **Watchdog.** It looks for any subagent over the time or context limit. It has that agent save its work, write what is done and what is left, then stop. A fresh agent goes on from there.
+
+## agents
+
+| Setting | Default |
+|---|---|
+| Working agents at a time (watchers not counted) | about 10 |
+| Time limit for one agent | 10 minutes |
+| Context limit for one agent | 150k tokens |
+| Report to the main session | at most 40 words |
+| Specs, reviews, judging, teammate messages | Opus 5.6 |
+| Writing code and tests | Sonnet |
+| Running the test team's tests | Haiku |
+| Watchdog| Haiku medium |
