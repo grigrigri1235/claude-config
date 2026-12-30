@@ -56,5 +56,6 @@
   "skipWorkflowUsageWarning": true,
   "theme": "dark",
   "autoCompactEnabled": false,
-  "idleCompaction": false
+  "idleCompaction": false,
+  "agentPushNotifEnabled": false
 }
