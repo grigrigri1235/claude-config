@@ -12,18 +12,12 @@ description: subagent workflow
 - Details go in files. An agent reports the result, what blocks or is still open, and the file path.
 
 ## Teams
-
-| Team | Spec | Implements | Runs |
-|---|---|---|---|
-| Dev | Opus | Sonnet | |
-| Test | Opus | Sonnet | Haiku |
-
-**The two teams are fully independent.** No agent works in both, for any feature.
+**The test and dev teams are fully independent.** No agent works in both, for any feature.
 
 - Both start from the same requirements, approved by the user. Before either team starts, the requirements name every public interface the tests need: commands, functions, files, inputs, outputs.
 - The test team writes its own spec from the requirements. It doesn't read the dev spec, code or reports.
 - Each team has its own worktree and branch.
-- Everything between the teams goes through the main session.
+- Everything between the teams goes through a mediator agent (not main if not needed).
 - Every code change follows `../tdd/SKILL.md`. Put that file's full path in each brief.
 - The developers' own tests don't replace the test team's tests.
 
@@ -32,16 +26,6 @@ description: subagent workflow
 - The dev team gets only what was done, what was expected and what happened.
 - The dev team doesn't edit the test team's files. The test team doesn't edit code.
 - If the dev team says the test is wrong, a fresh Opus from neither team judges that before anyone changes the test.
-
-## Git
-
-- One job, one branch, one worktree. Never work straight on the main branch or on another team's branch.
-- Make small commits. Stage files by name.
-- Unfinished work saved at a forced stop starts with `wip:`.
-- If there is a remote, fetch before starting and before joining.
-- Join with a merge commit, then run the near tests.
-- A join into the main branch needs a fresh review that says "ready", and the full test run.
-- An agent deletes only a folder it made itself. It runs `ls` on it first and writes out the full path, never a variable or a guess.
 
 ## Review
 
