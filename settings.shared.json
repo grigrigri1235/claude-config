@@ -51,7 +51,6 @@
     "command": "python3 $HOME/.claude/statusline.py",
     "refreshInterval": 2
   },
-  "advisorModel": "fable",
   "autoMemoryEnabled": false,
   "skipWorkflowUsageWarning": true,
   "theme": "dark",
