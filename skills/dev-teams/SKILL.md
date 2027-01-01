@@ -49,3 +49,8 @@ They stay on the whole time, with no time limit.
 | Writing code and tests | Sonnet |
 | Running the test team's tests | Haiku |
 | Watchdog| Haiku medium |
+
+## Effort levels
+short tasks (sending messages, short code sections...) - low
+normal tasks (writing code, specs, most tests...) - medium
+exceptionally diffcult, or subtle tasks (very fine detail specs, engineering the codebase design) - high/xhigh

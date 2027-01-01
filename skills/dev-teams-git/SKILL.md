@@ -1,6 +1,7 @@
 ---
 name: dev-teams-git
 description: subagent workflow with git
+disable-model-invocation: true
 ---
 1. Start the watchdog in the same message as the first subagent.
 2. Subagents do all reading, building, testing, checking and posting. The main session does none of it.
